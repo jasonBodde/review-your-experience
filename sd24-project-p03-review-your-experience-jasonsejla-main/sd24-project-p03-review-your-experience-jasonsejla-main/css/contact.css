@@ -1,0 +1,25 @@
+.contact {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+.contact h1 {
+    margin-bottom: 20px;
+}
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.contact-info img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+.details {
+    text-align: left;
+}
+.details p {
+    margin-bottom: 10px;
+}
