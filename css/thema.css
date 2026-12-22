@@ -1,0 +1,91 @@
+/* Kleurenpalet van de hele site. Wordt op elke pagina na Bootstrap en style.css geladen. */
+:root {
+    --achtergrond: #161418;
+    --vlak: #221f27;
+    --veld: #1b191f;
+    --tekst: #f2f0f5;
+    --tekst-zacht: #b5aebd;
+    --lijn: #3a3541;
+    --veldrand: #7d7489;
+    --accent: #7443f0;
+    --accent-hover: #6233dc;
+    --link: #b99fff;
+    --fout: #ff9a91;
+    --fout-vlak: #45211f;
+    --goed: #8edbad;
+    --goed-vlak: #1a3a29;
+    --gevaar: #b8323c;
+    --gevaar-hover: #9c2630;
+    color-scheme: dark;
+}
+
+/* Basis */
+body, body.profile-page { background: var(--achtergrond); color: var(--tekst); }
+body.bg-light { background: var(--achtergrond) !important; }
+a:not(.btn) { color: var(--link); }
+a:not(.btn):hover { color: var(--tekst); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.intro p { color: var(--tekst-zacht); }
+.bg-light { background: var(--vlak) !important; }
+.bg-primary { background: var(--accent) !important; }
+.text-primary { color: var(--link) !important; }
+.text-muted { color: var(--tekst-zacht) !important; }
+.text-danger { color: var(--fout) !important; }
+
+/* Menu en voettekst */
+.navbar, .navbar.bg-dark { background: var(--achtergrond) !important; border-bottom: 1px solid var(--lijn); }
+.navbar .navbar-brand, .navbar .navbar-nav .nav-link { color: var(--tekst); }
+.navbar .navbar-nav .nav-link:hover { color: var(--link); }
+.site-footer, footer.bg-dark { background: var(--vlak) !important; color: var(--tekst-zacht); }
+.site-footer h4 { font-size: 1.1rem; color: var(--tekst); }
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+
+/* Kaarten en lijsten */
+.card, .profile-card { background: var(--vlak); color: var(--tekst); border: 1px solid var(--lijn); }
+a.card, a.card:hover { color: var(--tekst); }
+a.card:hover { border-color: var(--link); }
+.card p { color: var(--tekst-zacht); }
+.card-header { border-color: var(--lijn); }
+.list-group-item { background: transparent; color: var(--tekst); border-color: var(--lijn); }
+
+/* Knoppen */
+.btn-primary, .btn-success, .profile-card .btn-primary { background: var(--accent); border: 1px solid var(--accent); color: #fff; }
+.btn-primary:hover, .btn-success:hover, .profile-card .btn-primary:hover,
+.btn-primary:focus, .btn-success:focus { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+.btn-outline-primary, .btn-secondary { background: transparent; border-color: var(--link); color: var(--link); }
+.btn-outline-primary:hover, .btn-secondary:hover,
+.btn-outline-primary:focus, .btn-secondary:focus { background: var(--lijn); border-color: var(--link); color: var(--tekst); }
+.btn-danger { background: var(--gevaar); border-color: var(--gevaar); color: #fff; }
+.btn-danger:hover, .btn-danger:focus { background: var(--gevaar-hover); border-color: var(--gevaar-hover); color: #fff; }
+
+/* Labels en meldingen */
+.badge.bg-danger { background: var(--gevaar) !important; }
+.badge.bg-success { background: var(--goed-vlak) !important; color: var(--goed); }
+.badge-role { box-shadow: none; }
+.alert-danger, .alert-warning { background: var(--fout-vlak); border-color: transparent; color: var(--fout); }
+.alert-success { background: var(--goed-vlak); border-color: transparent; color: var(--goed); }
+
+/* Formulieren */
+input:not([type=checkbox]), textarea, select, .form-control, .form-control:focus { background-color: var(--veld); border: 1px solid var(--veldrand); color: var(--tekst); }
+.form-control:focus, input:focus, textarea:focus { border-color: var(--link); outline: 0; box-shadow: 0 0 0 3px rgb(185 159 255 / .3); }
+.form-check-input { background-color: var(--veld); border-color: var(--veldrand); }
+.form-check-input:checked { background-color: var(--accent); border-color: var(--accent); }
+.profile-card .form-label { color: var(--tekst); }
+
+/* Tabellen in het beheer */
+.table { color: var(--tekst); border-color: var(--lijn); }
+.table > :not(caption) > * > * { background: var(--vlak); color: var(--tekst); border-color: var(--lijn); box-shadow: none; }
+.table > thead > tr > * { background: var(--lijn); }
+.table-hover > tbody > tr:hover > * { background: #2b2731; color: var(--tekst); }
+
+/* Profiel en dashboard */
+.profile-header h2, .profile-header h1 { color: var(--tekst); }
+.profile-header .icon { background: var(--accent); box-shadow: none; }
+input::file-selector-button { background: var(--lijn) !important; color: var(--tekst) !important; }
+
+/* Indeling: style.css maakt van elke .container een raster en van elke kaart minstens 450px.
+   Dat is alleen bedoeld voor de categoriepagina, waar de kaarten direct in de container staan. */
+.container:not(:has(> .card)) { display: block; }
+.card { min-height: 0; justify-content: flex-start; }
+.container > .card { justify-content: space-between; }
+.card > .badge { align-self: center; }

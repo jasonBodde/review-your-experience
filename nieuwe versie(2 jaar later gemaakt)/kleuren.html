@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kleurenpalet kiezen | Game Centrum</title>
+<style>
+@font-face { font-family: Rubik; src: url(assets/fonts/rubik.woff2) format("woff2"); font-weight: 300 900; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 400 1rem/1.5 Rubik, system-ui, sans-serif; color: #222; background: #e9e9e9; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 2rem; line-height: 1.2; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #222; outline-offset: 2px; }
+.wrap { width: min(100% - 2.5rem, 1320px); margin-inline: auto; }
+.top { padding-block: 2.5rem 1.5rem; }
+.top p { margin-top: .5rem; max-width: 42em; color: #555; }
+
+.paletten { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.75rem 1.5rem; }
+.palet { display: flex; flex-direction: column; }
+.palet h2 { font-size: 1.15rem; font-weight: 600; }
+.palet > p { font-size: .95rem; color: #555; margin-bottom: .75rem; }
+.palet > button { margin-top: .75rem; padding: .6rem 1rem; border: 1px solid #222; border-radius: 8px; background: #fff; color: #222; }
+.palet > button:hover { background: #f4f4f4; }
+.palet.gekozen > button { background: #222; color: #fff; }
+.stalen { display: flex; height: 34px; margin-top: .6rem; border-radius: 8px; overflow: hidden; border: 1px solid #bbb; }
+.stalen i { flex: 1; }
+
+/* Klein voorbeeld: gebruikt dezelfde kleurnamen als de site */
+.mini { flex: 1; border-radius: 8px; overflow: hidden; background: var(--papier); color: var(--inkt); font-size: .82rem; }
+.mini-kop { display: flex; align-items: center; justify-content: space-between; padding: .7rem .9rem; border-bottom: 1px solid var(--lijn); font-weight: 600; }
+.mini-kop span { font-weight: 500; color: var(--link); }
+.mini-in { padding: .9rem; }
+.mini h3 { font-size: 1.15rem; line-height: 1.2; }
+.zacht { color: var(--inkt-zacht); }
+.rij { display: flex; gap: .5rem; margin-block: .75rem; }
+.mknop { padding: .4rem .75rem; border: 1px solid var(--accent); border-radius: 6px; background: var(--accent); color: var(--op-accent); font-weight: 500; }
+.mknop.licht { background: var(--papier); border-color: var(--link); color: var(--link); }
+.mini-game { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.mini-game img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 6px; }
+.mini-game strong { display: block; margin-top: .3rem; font-weight: 600; }
+.mpaneel { padding: .7rem; border-radius: 6px; background: var(--vlak); }
+.mveld { margin-top: .4rem; padding: .3rem .5rem; border: 1px solid var(--veldrand); border-radius: 5px; background: var(--papier); color: var(--inkt-zacht); }
+
+.groot { margin-top: 3.5rem; background: #fff; padding-bottom: 2rem; }
+.balk { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: 1px solid #ccc; }
+.balk .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2rem; padding-block: .85rem; }
+.balk h2 { font-size: 1.15rem; min-width: 13rem; }
+.groep { display: flex; flex-wrap: wrap; gap: .4rem; }
+.groep button { min-width: 2.5rem; padding: .4rem .7rem; border: 1px solid #aaa; border-radius: 6px; background: #fff; color: #222; }
+.groep button[aria-pressed=true] { background: #222; border-color: #222; color: #fff; }
+iframe { display: block; width: 100%; height: 780px; margin-top: 1.25rem; border: 1px solid #ccc; border-radius: 8px; background: #fff; }
+.keuze { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 1.25rem; }
+.keuze output { padding: .6rem 1rem; border-radius: 8px; background: #eee; font-weight: 500; user-select: all; }
+.keuze button { padding: .6rem 1.1rem; border: 0; border-radius: 8px; background: #222; color: #fff; }
+.let-op { margin-top: 1.25rem; padding: .8rem 1rem; border-radius: 8px; background: #fcebe9; color: #8c1d18; }
+</style>
+</head>
+<body>
+<header class="wrap top">
+    <h1>Kies een kleurenpalet</h1>
+    <p>Vergelijk de acht paletten en klik op ‘Bekijk op de site’ om de echte pagina’s in die kleuren te zien. Geef daarna het nummer door in de chat.</p>
+</header>
+<main>
+    <div class="wrap paletten" id="paletten"></div>
+    <section class="groot" id="groot">
+        <div class="balk"><div class="wrap">
+            <h2 id="naam" aria-live="polite"></h2>
+            <div class="groep" id="nummers" role="group" aria-label="Palet"></div>
+            <div class="groep" id="paginas" role="group" aria-label="Pagina"></div>
+        </div></div>
+        <div class="wrap">
+            <p class="let-op" id="let-op" hidden>Het grote voorbeeld werkt alleen via de lokale server. Open deze pagina op http://localhost:8000/verbeterde-versie/kleuren.html</p>
+            <div class="keuze"><span>Stuur dit in de chat:</span><output id="zin"></output><button type="button" id="kopieer">Kopieer</button></div>
+            <iframe id="site" title="Voorbeeld van de site in het gekozen palet"></iframe>
+        </div>
+    </section>
+</main>
+<script>
+const licht = { papier: '#ffffff', fout: '#b3261e', 'fout-vlak': '#fcebe9', goed: '#17643b', 'goed-vlak': '#e4f3ea', schema: 'light' };
+const donker = { fout: '#ff9a91', 'fout-vlak': '#47201e', goed: '#86d9a8', 'goed-vlak': '#173a28', schema: 'dark' };
+const paletten = [
+    { naam: 'Blauw', uitleg: 'Licht. Zo is de site nu.', ...licht, vlak: '#f1f5f8', inkt: '#13222d', 'inkt-zacht': '#566874', lijn: '#d8e1e7', veldrand: '#8a9ba6', accent: '#0b6cab', 'accent-hover': '#08527f', 'op-accent': '#ffffff', link: '#0b6cab' },
+    { naam: 'Bosgroen', uitleg: 'Licht. Rustig en natuurlijk.', ...licht, vlak: '#eff5f1', inkt: '#16241c', 'inkt-zacht': '#546a5d', lijn: '#d5e2da', veldrand: '#859b8e', accent: '#1b6e46', 'accent-hover': '#125033', 'op-accent': '#ffffff', link: '#1b6e46' },
+    { naam: 'Paars', uitleg: 'Licht. Speels, met een gamegevoel.', ...licht, vlak: '#f5f2fb', inkt: '#211a30', 'inkt-zacht': '#665c7a', lijn: '#e0daec', veldrand: '#978daa', accent: '#6636c4', 'accent-hover': '#4c2499', 'op-accent': '#ffffff', link: '#6636c4' },
+    { naam: 'Oranje', uitleg: 'Licht. Warm en energiek.', ...licht, vlak: '#f8f3f0', inkt: '#2a1d16', 'inkt-zacht': '#73604f', lijn: '#e8ddd5', veldrand: '#a3917f', accent: '#b94508', 'accent-hover': '#8f3304', 'op-accent': '#ffffff', link: '#b94508' },
+    { naam: 'Zwart met geel', uitleg: 'Licht. Strak, met opvallende knoppen.', ...licht, vlak: '#f4f4f2', inkt: '#1a1a18', 'inkt-zacht': '#62625c', lijn: '#dededa', veldrand: '#92928b', accent: '#ffcc1f', 'accent-hover': '#f0b800', 'op-accent': '#1a1a18', link: '#1a1a18' },
+    { naam: 'Nachtblauw', uitleg: 'Donker. Past bij het originele logo.', ...donker, papier: '#0f1922', vlak: '#182632', inkt: '#eaf2f7', 'inkt-zacht': '#a0b4c2', lijn: '#2a3c4a', veldrand: '#667f91', accent: '#4bb6ee', 'accent-hover': '#7accf5', 'op-accent': '#08151e', link: '#6cc4f2' },
+    { naam: 'Donker met limoen', uitleg: 'Donker. Fel accent, stoere uitstraling.', ...donker, papier: '#151714', vlak: '#20241e', inkt: '#f0f3ec', 'inkt-zacht': '#adb5a5', lijn: '#353b31', veldrand: '#77806f', accent: '#b8e04a', 'accent-hover': '#cdee74', 'op-accent': '#171c08', link: '#b8e04a' },
+    { naam: 'Donker met roze', uitleg: 'Donker. Neon en arcade.', ...donker, papier: '#1a1522', vlak: '#272031', inkt: '#f4eff8', 'inkt-zacht': '#b9adc6', lijn: '#3d334a', veldrand: '#857693', accent: '#f583bd', 'accent-hover': '#f9a6d0', 'op-accent': '#2a0c1c', link: '#f79bca' },
+];
+const paginas = [['Home', 'index.php'], ['Games', 'games.php'], ['Gamepagina', 'game.php?id=16'], ['Inloggen', 'login.php'], ['Contact', 'contact.php']];
+const $ = (id) => document.getElementById(id);
+const kleuren = (p) => Object.entries(p).filter(([k]) => !['naam', 'uitleg', 'schema'].includes(k));
+let gekozen = 0;
+
+paletten.forEach((p, i) => {
+    const kaart = document.createElement('article');
+    kaart.className = 'palet';
+    kaart.innerHTML = `
+        <h2>${i + 1}. ${p.naam}</h2><p>${p.uitleg}</p>
+        <div class="mini" style="${kleuren(p).map(([k, v]) => `--${k}:${v}`).join(';')}">
+            <div class="mini-kop">Game Centrum<span>Games</span></div>
+            <div class="mini-in">
+                <h3>Weet wat je speelt</h3><p class="zacht">Lees eerlijke reviews van gamers.</p>
+                <div class="rij"><span class="mknop">Zoeken</span><span class="mknop licht">Alle games</span></div>
+                <div class="mini-game">
+                    <div><img src="img/Stardew_Valley.jpg" alt=""><strong>Stardew Valley</strong><span class="zacht">2 reviews</span></div>
+                    <div class="mpaneel"><strong>Schrijf een review</strong><div class="mveld">Jouw mening</div></div>
+                </div>
+            </div>
+        </div>
+        <div class="stalen" aria-hidden="true">${['papier', 'vlak', 'lijn', 'inkt-zacht', 'inkt', 'accent'].map((k) => `<i style="background:${p[k]}"></i>`).join('')}</div>
+        <button type="button">Bekijk op de site</button>`;
+    kaart.querySelector('button').onclick = () => { kies(i); $('groot').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+    $('paletten').append(kaart);
+
+    const nr = document.createElement('button');
+    nr.type = 'button'; nr.textContent = i + 1; nr.title = p.naam; nr.setAttribute('aria-label', `Palet ${i + 1}, ${p.naam}`);
+    nr.onclick = () => kies(i);
+    $('nummers').append(nr);
+});
+paginas.forEach(([naam, url]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = naam; b.dataset.url = url;
+    b.onclick = () => { $('site').src = url; };
+    $('paginas').append(b);
+});
+
+function kleurSite() {
+    let doc;
+    try { doc = $('site').contentDocument; } catch { return; }
+    if (!doc?.documentElement) return;
+    const p = paletten[gekozen];
+    kleuren(p).forEach(([k, v]) => doc.documentElement.style.setProperty(`--${k}`, v));
+    doc.documentElement.style.colorScheme = p.schema;
+}
+function kies(i) {
+    gekozen = i;
+    const p = paletten[i];
+    $('naam').textContent = `${i + 1}. ${p.naam}`;
+    $('zin').textContent = `Ik wil palet ${i + 1}, ${p.naam}`;
+    $('kopieer').textContent = 'Kopieer';
+    document.querySelectorAll('.palet').forEach((k, n) => k.classList.toggle('gekozen', n === i));
+    [...$('nummers').children].forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+    history.replaceState(null, '', `#${i + 1}`);
+    kleurSite();
+}
+$('site').addEventListener('load', () => {
+    kleurSite();
+    let hier = '';
+    try { hier = $('site').contentWindow.location.href; } catch {}
+    [...$('paginas').children].forEach((b) => b.setAttribute('aria-pressed', hier.endsWith('/' + b.dataset.url)));
+});
+$('kopieer').onclick = async () => {
+    try { await navigator.clipboard.writeText($('zin').textContent); $('kopieer').textContent = 'Gekopieerd'; }
+    catch { getSelection().selectAllChildren($('zin')); $('kopieer').textContent = 'Geselecteerd, druk op Ctrl+C'; }
+};
+kies(Math.min(Math.max((parseInt(location.hash.slice(1)) || 1) - 1, 0), paletten.length - 1));
+if (location.protocol === 'file:') { $('let-op').hidden = false; $('site').hidden = true; } else { $('site').src = paginas[0][1]; }
+</script>
+</body>
+</html>

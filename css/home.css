@@ -1,0 +1,51 @@
+/* Alleen voor de homepagina (body.home). De kleuren staan in thema.css. */
+.home h1, .home h2, .home h3, .home p { margin: 0; }
+.home h1 { font-size: clamp(2.2rem, 1.3rem + 3vw, 3.5rem); font-weight: 700; line-height: 1.1; text-wrap: balance; }
+.home h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 1.25rem; }
+.home h3 { font-size: 1.05rem; font-weight: 700; }
+.home a:focus-visible, .home button:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.home-breedte { width: min(100% - 2.5rem, 1160px); margin-inline: auto; }
+
+/* Intro */
+.home-intro { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: center; padding-top: 4rem; }
+.home-intro h1 + p { margin-top: 1rem; font-size: 1.2rem; color: var(--tekst-zacht); }
+.home-knoppen { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.home .home-knop { padding: .75rem 1.35rem; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; }
+.home .home-knop:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+.home .home-knop-rand { background: none; border-color: var(--link); color: var(--link); }
+.home .home-knop-rand:hover { background: var(--vlak); border-color: var(--link); color: var(--link); }
+
+/* Carrousel */
+.home .carousel-inner { border-radius: 8px; }
+.home a.carousel-item { background: var(--vlak); color: var(--tekst); text-decoration: none; }
+.home .carousel-item img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.home-bijschrift { display: flex; justify-content: space-between; gap: 1rem; padding: .9rem 1.1rem; color: var(--link); }
+.home-bijschrift strong { color: var(--tekst); }
+.home .carousel-control-prev, .home .carousel-control-next { inset-block: calc(50% - 3.1rem) auto; width: 2.75rem; height: 2.75rem; margin-inline: .75rem; border-radius: 8px; background: rgb(22 20 24 / .8); opacity: 1; }
+.home .carousel-control-prev:hover, .home .carousel-control-next:hover { background: var(--accent); }
+.home .carousel-control-prev-icon, .home .carousel-control-next-icon { width: 1.25rem; height: 1.25rem; }
+
+/* Categorieën en reviews */
+.home-blok { padding-top: 4.5rem; }
+.home-blok:last-child { padding-bottom: 5rem; }
+.home-categorieen { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1rem; }
+.home .home-categorieen a { color: var(--tekst); font-weight: 700; text-decoration: none; }
+.home .home-categorieen a:hover { color: var(--link); }
+.home-categorieen img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; margin-bottom: .5rem; }
+.home-reviews { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.home .home-reviews a { padding: 1.25rem 1.4rem; border-radius: 8px; background: var(--vlak); color: var(--tekst); text-decoration: none; overflow-wrap: anywhere; }
+.home-reviews a:hover h3 { color: var(--link); }
+.home-reviews p { margin-block: .35rem .6rem; }
+.home-reviews small { color: var(--tekst-zacht); }
+
+@media (max-width: 900px) {
+    .home-intro { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-top: 2.5rem; }
+    .home-categorieen { grid-template-columns: repeat(4, 1fr); }
+    .home-blok { padding-top: 3.25rem; }
+}
+@media (max-width: 560px) {
+    .home-categorieen { grid-template-columns: 1fr 1fr; }
+    .home-categorieen a:last-child { grid-column: span 2; }
+    .home-categorieen a:last-child img { aspect-ratio: 8 / 3; }
+    .home-reviews { grid-template-columns: minmax(0, 1fr); }
+}
